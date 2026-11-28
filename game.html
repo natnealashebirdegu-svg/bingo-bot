@@ -13,7 +13,7 @@
         .bet-btn { background: #334155; color: #fff; border: 2px solid transparent; padding: 10px 5px; border-radius: 8px; font-weight: bold; cursor: pointer; }
         .bet-btn.active { background: #0ea5e9; border-color: #facc15; color: #000; }
         .cartela-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 280px; overflow-y: auto; background: #1e293b; padding: 10px; border-radius: 10px; }
-        .cartela-num { background: #475569; padding: 12px 5px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .cartela-num { background: #475569; padding: 12px 5px; border-radius: 6px; font-weight: bold; cursor: pointer; color: #fff; }
         .cartela-num.selected { background: #22c55e; color: #000; }
         #game-screen { display: none; }
         .call-box { background: #1e293b; padding: 12px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #facc15; }
@@ -34,6 +34,7 @@
         <h2>🎱 Good Bingo (ቢንጎ ዋን)</h2>
         <div id="user-greeting" style="font-size: 0.85rem; color: #cbd5e1; margin-top: 4px;">እንኳን ደህና መጡ!</div>
     </div>
+
     <div id="selection-screen">
         <div><strong>1. የመወራረጃ መደብ ይምረጡ (ብር)፦</strong></div>
         <div class="bet-buttons">
@@ -47,6 +48,7 @@
         <button class="action-btn btn-start" onclick="startGame()">🚀 ጨዋታውን ጀምር</button>
         <div id="sel-msg" style="color: #f87171; margin-top: 8px; font-weight: bold;"></div>
     </div>
+
     <div id="game-screen">
         <div class="call-box">
             <div style="font-size: 0.85rem; color: #94a3b8;">መደብ: <span id="active-bet">10</span> ብር | ካርቴላ #<span id="active-cartela">1</span></div>
@@ -57,13 +59,20 @@
         <button class="action-btn btn-bingo" onclick="checkBingo()">🎉 BINGO! (አሸንፌያለሁ)</button>
         <div id="msg"></div>
     </div>
+
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            document.getElementById('user-greeting').innerText = "ተጫዋች: " + tg.initDataUnsafe.user.first_name;
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand();
+            if (window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
+                document.getElementById('user-greeting').innerText = "ተጫዋች: " + window.Telegram.WebApp.initDataUnsafe.user.first_name;
+            }
         }
-        let selectedBet = 10, selectedCartela = null, calledNumbers = [], callInterval;
+
+        let selectedBet = 10;
+        let selectedCartela = null;
+        let calledNumbers = [];
+        let callInterval;
+
         const cartelaList = document.getElementById('cartela-list');
         for (let i = 1; i <= 50; i++) {
             let div = document.createElement('div');
@@ -76,11 +85,13 @@
             };
             cartelaList.appendChild(div);
         }
+
         function selectBet(amount, btn) {
             selectedBet = amount;
             document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }
+
         function generateColumn(min, max) {
             let nums = [];
             while (nums.length < 5) {
@@ -89,6 +100,7 @@
             }
             return nums;
         }
+
         function startGame() {
             if (!selectedCartela) {
                 document.getElementById('sel-msg').innerText = "⚠️ እባክዎ መጀመሪያ ካርቴላ ይምረጡ!";
@@ -98,9 +110,17 @@
             document.getElementById('game-screen').style.display = 'block';
             document.getElementById('active-bet').innerText = selectedBet;
             document.getElementById('active-cartela').innerText = selectedCartela;
+
             const boardEl = document.getElementById('board');
             boardEl.innerHTML = '';
-            let cols = [generateColumn(1, 15), generateColumn(16, 30), generateColumn(31, 45), generateColumn(46, 60), generateColumn(61, 75)];
+            let cols = [
+                generateColumn(1, 15),
+                generateColumn(16, 30),
+                generateColumn(31, 45),
+                generateColumn(46, 60),
+                generateColumn(61, 75)
+            ];
+
             for (let row = 0; row < 5; row++) {
                 for (let col = 0; col < 5; col++) {
                     let cell = document.createElement('div');
@@ -112,38 +132,55 @@
                         let num = cols[col][row];
                         cell.innerText = num;
                         cell.onclick = function() {
-                            if (calledNumbers.includes(num)) cell.classList.toggle('marked');
-                            else document.getElementById('msg').innerText = '❌ ይህ ቁጥር ገና አልተጠራም!';
+                            if (calledNumbers.includes(num)) {
+                                cell.classList.toggle('marked');
+                            } else {
+                                document.getElementById('msg').innerText = '❌ ይህ ቁጥር ገና አልተጠራም!';
+                            }
                         };
                     }
                     boardEl.appendChild(cell);
                 }
             }
+            autoCallNumber();
             callInterval = setInterval(autoCallNumber, 3000);
         }
+
         function autoCallNumber() {
-            if (calledNumbers.length >= 75) { clearInterval(callInterval); return; }
+            if (calledNumbers.length >= 75) {
+                clearInterval(callInterval);
+                return;
+            }
             let num;
-            do { num = Math.floor(Math.random() * 75) + 1; } while (calledNumbers.includes(num));
+            do {
+                num = Math.floor(Math.random() * 75) + 1;
+            } while (calledNumbers.includes(num));
             calledNumbers.push(num);
             let letter = num <= 15 ? 'B' : num <= 30 ? 'I' : num <= 45 ? 'N' : num <= 60 ? 'G' : 'O';
-            document.getElementById('current-call').innerText = `${letter}-${num}`;
+            document.getElementById('current-call').innerText = letter + '-' + num;
             document.getElementById('msg').innerText = '';
         }
+
         function checkBingo() {
             const cells = document.querySelectorAll('.cell');
             const grid = [];
-            for (let i = 0; i < 5; i++) grid.push(Array.from(cells).slice(i*5, i*5+5).map(c => c.classList.contains('marked')));
+            for (let i = 0; i < 5; i++) {
+                grid.push(Array.from(cells).slice(i * 5, i * 5 + 5).map(c => c.classList.contains('marked')));
+            }
             let win = false;
-           if (grid[0][0] && grid[1][1] && grid[2][2] && grid[3][3] && grid[4][4]) win = true;
-if (grid[0][4] && grid[1][3] && grid[2][2] && grid[3][1] && grid[4][0]) win = true;
- for (let i = 0; i < 5; i++) if (grid[i].every(Boolean) || grid.map(r => r[i]).every(Boolean)) win = true;
-            
+            if (grid && grid && grid && grid && grid) win = true;
+            if (grid && grid && grid && grid && grid) win = true;
+            for (let i = 0; i < 5; i++) {
+                if (grid[i].every(Boolean) || grid.map(r => r[i]).every(Boolean)) {
+                    win = true;
+                }
+            }
+
             const msgEl = document.getElementById('msg');
             if (win) {
                 clearInterval(callInterval);
                 msgEl.style.color = '#4ade80';
-                msgEl.innerText = `🎉 እንኳን ደስ አለዎት! BINGO! ${selectedBet * 8} ብር አሸንፈዋል!`;
+                msgEl.innerText = '🎉 እንኳን ደስ አለዎት! BINGO! ' + (selectedBet * 8) + ' ብር አሸንፈዋል!';
             } else {
                 msgEl.style.color = '#f87171';
                 msgEl.innerText = '⚠️ ገና መስመር አልሞሉም! ቁጥሮችን ይከታተሉ።';
