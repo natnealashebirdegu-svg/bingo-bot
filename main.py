@@ -207,7 +207,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "🚀 Start the Bot":
         await start(update, context)
 
-   elif "Start Playing Bingo" in text:
+    elif "Start Playing Bingo" in text:
  
        game_ur1 = "https://ai.studio/apps/632517ce-1521-485d-a52b-4a26bf851f05"
        kb = InlineKeyboardMarkup([
