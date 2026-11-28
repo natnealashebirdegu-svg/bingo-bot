@@ -210,7 +210,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif text == "🎱 Start Playing Bingo":
        game_ur1 = "https://ai.studio/apps/632517ce-1521-485d-a52b-4a26bf851f05"
        kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", web_app=WebAppInfo(url=game_url))]
+           [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", url=game_url)] 
         ])
        msg = (
             "🎱 **Good Bingo ቀጥታ ጨዋታ**\n\n"
