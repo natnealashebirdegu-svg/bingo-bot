@@ -248,4 +248,59 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         else:
             context.user_data["state"] = "WAITING_WITHDRAW_AMOUNT"
             await update.message.reply_text(f"📤 ወጪ ማድረግ የሚፈልጉትን የብር መጠን ይጻፉ (ቀሪ ሂሳብ: **{user_data[3]} ብር**)፦", parse_mode="Markdown")
+               elif text == "🔄 Convert Coin to Wallet":
+        coins = user_data[4]
+        if coins >= 100:
+            birr_to_add = (coins // 100) * 10
+            rem_coins = coins % 100
+            cursor.execute("UPDATE users SET balance = balance + ?, coins = ? WHERE user_id = ?", (birr_to_add, rem_coins, user_id))
+            conn.commit()
+            await update.message.reply_text(f"🎉 **{birr_to_add} ብር** ወደ ዋሌትዎ ተዛውሯል!", parse_mode="Markdown")
+        else:
+            await update.message.reply_text(f"🪙 ያለዎት ኮይን **{coins}** ነው። ወደ ብር ለመቀየር ቢያንስ **100 Coins** ያስፈልግዎታል።", parse_mode="Markdown")
 
+    elif text == "👥 Invite Your Friend":
+        bot_username = (await context.bot.get_me()).username
+        invite_link = f"https://t.me{bot_username}?start={user_id}"
+        await update.message.reply_text(f"👥 **ጓደኛዎን ይጋብዙ፣ 20 Coins ያግኙ!**\n\n🔗 `{invite_link}`", parse_mode="Markdown")
+
+    elif text == "📖 View Game Instruction":
+        await update.message.reply_text("📖 **የጨዋታ መመሪያ**\n\n1. ሂሳብዎን በቴሌብር ይሙሉ።\n2. Start Playing Bingo የሚለውን ተጭነው ካርቴላ ይምረጡ።\n3. መስመር ሲሞሉ BINGO ይበሉ!", parse_mode="Markdown")
+
+    elif text == "☎️ Contact Support":
+        await update.message.reply_text("☎️ ለማንኛውም እገዛ ያግኙን፦ @BingoOneSupport")
+
+async def admin_add_balance(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if update.effective_user.id != ADMIN_ID:
+        return
+    try:
+        target_id = int(context.args[0])
+        amount = float(context.args[1])
+        cursor.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (amount, target_id))
+        conn.commit()
+        await update.message.reply_text(f"✅ ለ `{target_id}` **{amount} ብር** ተጨምሯል!", parse_mode="Markdown")
+        await context.bot.send_message(chat_id=target_id, text=f"🎉 **{amount} ብር** ወደ ዋሌትዎ ተጨምሯል!", parse_mode="Markdown")
+    except Exception:
+        await update.message.reply_text("❌ አጠቃቀም፡ `/add USER_ID AMOUNT`", parse_mode="Markdown")
+
+async def admin_stats(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if update.effective_user.id != ADMIN_ID:
+        return
+    cursor.execute("SELECT COUNT(*), SUM(balance) FROM users")
+    total_users, total_bal = cursor.fetchone()
+    await update.message.reply_text(f"📊 **አጠቃላይ መረጃ**\n👥 ተጫዋቾች: **{total_users}**\n💰 ጠቅላላ ሂሳብ: **{total_bal or 0} ብር**", parse_mode="Markdown")
+
+def run_bot():
+    app = Application.builder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("add", admin_add_balance))
+    app.add_handler(CommandHandler("stats", admin_stats))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    print("Good Bingo Bot Started...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    threading.Thread(target=run_bot, daemon=True).start()
+    port = int(os.environ.get("PORT", 10000))
+    flask_app.run(host="0.0.0.0", port=port)
+ 
