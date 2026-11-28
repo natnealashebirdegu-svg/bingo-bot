@@ -207,9 +207,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "🚀 Start the Bot":
         context.user_data["state"] = None
         await start(update, context)
-
+        
     elif "Start Playing Bingo" in text:
-        game_url = "https://ai.studio"
+       game_url = "https://ai.studio/apps/632517ce-1521-485d-a52b4a26bf851fo5"
         kb = InlineKeyboardMarkup([
             [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", url=game_url)]
         ])
