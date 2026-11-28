@@ -200,25 +200,25 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     text=f"📤 **የወጪ ጥያቄ (Withdraw)!**\n👤 ተጫዋች: {user_data[1]} (`{user_id}`)\n📱 ስልክ: `{user_data[2]}`\n💵 መጠን: **{amount} ብር**",
                     parse_mode="Markdown"
                 )
-        except ValueError:
-            await update.message.reply_text("❌ እባክዎ ትክክለኛ ቁጥር ብቻ ያስገቡ።")
+               except ValueError:
+            await update.message.reply_text("❌ እባክዎ ትክክለኛ ቁጥር ብቻ ያስገቡ!")
         return
 
     if text == "🚀 Start the Bot":
+        context.user_data["state"] = None
         await start(update, context)
 
     elif "Start Playing Bingo" in text:
- 
-       game_ur1 = "https://ai.studio/apps/632517ce-1521-485d-a52b-4a26bf851f05"
-       kb = InlineKeyboardMarkup([
-           [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", url=game_url)] 
+        game_url = "https://ai.studio"
+        kb = InlineKeyboardMarkup([
+            [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", url=game_url)]
         ])
-       msg = (
-            "🎱 **Good Bingo ቀጥታ ጨዋታ**\n\n" 
-           f"💵 ያለዎት ቀሪ ሂሳብ: (ይመልከቱ) ብር\n"
- "👇 ከታች ያለውን ቁልፍ በመጫን መጫወት ይጀምሩ!"
+        msg = (
+            "🎱 Good Bingo ቀጥታ ጨዋታ\n\n"
+            "💵 ያለዎት ቀሪ ሂሳብ: ይመልከቱ\n"
+            "👇 ከታች ያለውን ቁልፍ በመጫን መጫወት ይጀምሩ!"
         )
-       await update.message.reply_text(msg, reply_markup=kb)
+        await update.message.reply_text(msg, reply_markup=kb) 
 
     elif text == "📝 Register for an Account":
         context.user_data["state"] = "WAITING_PHONE"
