@@ -4,7 +4,7 @@ import sqlite3
 import threading
 from flask import Flask, request, jsonify, send_file
 from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
-from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 
 # ==========================================
 # 1. መሰረታዊ ማስተካከያዎች
@@ -207,7 +207,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "🚀 Start the Bot":
         await start(update, context)
 
-    elif text == "🎱 Start Playing Bingo":
+   elif "Start Playing Bingo" in text:
+ 
        game_ur1 = "https://ai.studio/apps/632517ce-1521-485d-a52b-4a26bf851f05"
        kb = InlineKeyboardMarkup([
            [InlineKeyboardButton("🎮 ካርቴላ ይምረጡና ይጫወቱ (Open Game)", url=game_url)] 
