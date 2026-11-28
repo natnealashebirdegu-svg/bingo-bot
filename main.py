@@ -9,7 +9,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 # ==========================================
 # 1. መሰረታዊ ማስተካከያዎች
 # ==========================================
-BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN_HERE"      # ከ @BotFather ያገኙትን ቶከን እዚህ ያስገቡ
+BOT_TOKEN = "9045041200:AAHtWJVccZr6tz8Dv1Vm7jXj-GxdPpRY0a0"      # ከ @BotFather ያገኙትን ቶከን እዚህ ያስገቡ
 ADMIN_ID = 758213699                           # የእርስዎ የቴሌግራም User ID
 SECRET_KEY = "BingoOne2026Secret"              # ስልክዎ ላይ ባለው SMS Forwarder URL ላይ የሚገባ የይለፍ ቃል
 RENDER_APP_URL = "https://onrender.com"  # የRender ሊንክዎ
