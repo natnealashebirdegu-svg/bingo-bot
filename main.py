@@ -218,7 +218,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
            f"💵 ያለዎት ቀሪ ሂሳብ: (ይመልከቱ) ብር\n"
  "👇 ከታች ያለውን ቁልፍ በመጫን መጫወት ይጀምሩ!"
         )
-       await update.message.reply_text(msg, reply_markup=kb, parse_mode="Markdown")
+       await update.message.reply_text(msg, reply_markup=kb)
 
     elif text == "📝 Register for an Account":
         context.user_data["state"] = "WAITING_PHONE"
