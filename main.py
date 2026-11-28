@@ -248,7 +248,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         else:
             context.user_data["state"] = "WAITING_WITHDRAW_AMOUNT"
             await update.message.reply_text(f"📤 ወጪ ማድረግ የሚፈልጉትን የብር መጠን ይጻፉ (ቀሪ ሂሳብ: **{user_data[3]} ብር**)፦", parse_mode="Markdown")
-               elif text == "🔄 Convert Coin to Wallet":
+            elif text == "🔄 Convert Coin to Wallet":
         coins = user_data[4]
         if coins >= 100:
             birr_to_add = (coins // 100) * 10
