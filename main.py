@@ -243,7 +243,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(msg, parse_mode="Markdown")
 
     elif text == "📤 Withdraw Funds":
-            if user_data[2] == "አልተመዘገበም": 
+        if user_data[2] == "አልተመዘገበም": 
             await update.message.reply_text("⚠️ መጀመሪያ **Register for an Account** በመጫን ስልክ ቁጥርዎን ያስመዝግቡ!", parse_mode="Markdown")
         else:
             context.user_data["state"] = "WAITING_WITHDRAW_AMOUNT"
