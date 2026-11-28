@@ -1,0 +1,6 @@
+{
+  "name": "ቢንጎ ዋን (Bingo One)",
+  "description": "በቴሌግራም በቀላሉ ይጫወቱ፣ ቢንጎ ይበሉ፣ በቅጽበት ያሸንፉ — በቴሌብር እና ሲቢኢ ብር ፈጣን ገቢ እና ወጪ።",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
