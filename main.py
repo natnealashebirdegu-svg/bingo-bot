@@ -12,8 +12,8 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 BOT_TOKEN = "9045041200:AAHtWJVccZr6tz8Dv1Vm7jXj-GxdPpRY0a0"      # ከ @BotFather ያገኙትን ቶከን እዚህ ያስገቡ
 ADMIN_ID = 758213699                           # የእርስዎ የቴሌግራም User ID
 SECRET_KEY = "BingoOne2026Secret"              # ስልክዎ ላይ ባለው SMS Forwarder URL ላይ የሚገባ የይለፍ ቃል
-RENDER_APP_URL = "https://onrender.com"  # የRender ሊንክዎ
-TELEBIRR_NUMBER = "09XXXXXXXX"                 # ተጫዋቾች ብር የሚልኩበት የእርስዎ ቴሌብር ቁጥር
+RENDER_APP_URL = "https://bingo-bot-ebce.onrender.com"
+TELEBIRR_NUMBER = "0961068641"                 # ተጫዋቾች ብር የሚልኩበት የእርስዎ ቴሌብር ቁጥር
 TELEBIRR_NAME = "Natneal Ashebir"              # በቴሌብር የሚታየው ስምዎ
 
 # ==========================================
